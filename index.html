@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VILLA’S TACOS | Michelin Bib Gourmand • Los Angeles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#060608',
+                        charcoal: '#101014',
+                        gold: '#E5A93C',
+                        ember: '#D94E28',
+                        cream: '#F6F1E7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #060608; color: #F6F1E7; overflow-x: hidden; }
+        .luxury-glass {
+            background: rgba(16, 16, 20, 0.74);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(229, 169, 60, 0.18);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .img-zoom {
+            transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.07);
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #060608; }
+        ::-webkit-scrollbar-thumb { background: #E5A93C; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Top Award Strip -->
+    <div class="bg-obsidian border-b border-gold/20 py-2.5 px-4 text-center relative z-50">
+        <p class="text-[10px] sm:text-xs tracking-[0.24em] uppercase text-gold font-semibold">
+            Michelin Bib Gourmand • 3x LA Taco Madness Champion • Order Direct & Skip 30% Delivery Fees
+        </p>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="sticky top-0 z-40 luxury-glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-full border border-gold/60 bg-gradient-to-br from-gold/25 to-ember/20 flex items-center justify-center font-serif italic font-bold text-2xl text-gold group-hover:scale-105 transition">
+                    V
+                </div>
+                <div>
+                    <span class="font-display text-lg sm:text-xl tracking-wider uppercase text-cream block leading-none">Villa’s Tacos</span>
+                    <span class="text-[10px] tracking-[0.25em] uppercase text-gold/80 font-medium block mt-1">Los Angeles • Est. Highland Park</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.2em] font-semibold text-cream/75">
+                <a href="#story" class="hover:text-gold transition">Our Story</a>
+                <a href="#menu" class="hover:text-gold transition">Menu & Order</a>
+                <a href="#locations" class="hover:text-gold transition">Locations</a>
+                <a href="#catering" class="hover:text-gold transition">Events</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openLocationModal()" class="hidden sm:flex items-center gap-2 text-xs font-medium text-cream/85 hover:text-gold border border-white/15 px-4 py-2 rounded-full transition">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="nav-loc-text">Highland Park #1</span>
+                </button>
+                <button onclick="toggleCart()" class="bg-gold hover:bg-amber-400 text-obsidian font-extrabold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider flex items-center gap-2.5 transition transform active:scale-95 shadow-lg shadow-gold/25">
+                    <span>Bag</span>
+                    <span id="cart-badge" class="bg-obsidian text-gold text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Cinematic Hero -->
+    <section class="relative min-h-[92vh] flex items-center overflow-hidden">
+        <!-- Background Hero Image with Vignette -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1800&q=85" alt="Villa's Tacos Plancha" class="w-full h-full object-cover object-center scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 w-full grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-7 reveal active">
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/40 bg-obsidian/70 backdrop-blur-md">
+                    <span class="text-gold text-xs">★</span>
+                    <span class="text-[11px] uppercase tracking-[0.22em] font-semibold text-gold">Michelin Guide Bib Gourmand</span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-7xl lg:text-[86px] font-bold leading-[0.94] tracking-tight text-cream">
+                    From A Front Yard <br>
+                    <span class="italic text-gold font-semibold">To LA Icon.</span>
+                </h1>
+
+                <p class="text-cream/80 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+                    Hand-pressed heirloom blue corn masa seared with a lacy Monterey Jack queso crust, mesquite-fired carne asada, creamy refried beans, fresh guacamole, and house salsas.
+                </p>
+
+                <!-- Direct Pickup Selector Bar -->
+                <div class="luxury-glass p-4 sm:p-5 rounded-2xl max-w-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold block">Active Direct Pickup</span>
+                        <p id="hero-loc-name" class="text-sm sm:text-base font-semibold text-cream mt-0.5">Highland Park #1 — 5455 N Figueroa St</p>
+                        <p class="text-xs text-emerald-400 mt-0.5">● Kitchen Open • Ready in 12–15 mins • $0 App Fees</p>
+                    </div>
+                    <button onclick="openLocationModal()" class="shrink-0 px-4 py-2.5 rounded-xl border border-gold/50 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold uppercase tracking-wider transition">
+                        Switch Spot
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#menu" class="bg-gold hover:bg-amber-400 text-obsidian font-extrabold px-8 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition shadow-xl shadow-gold/25">
+                        Order Direct Pickup
+                    </a>
+                    <a href="#story" class="px-7 py-4 rounded-full luxury-glass hover:border-gold/50 text-cream text-xs font-bold uppercase tracking-[0.18em] transition">
+                        Read Our Story ↓
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Marquee -->
+    <div class="border-y border-gold/15 bg-charcoal py-5 overflow-hidden">
+        <div class="marquee-track flex items-center gap-12 text-xs sm:text-sm uppercase tracking-[0.25em] text-cream/65 font-semibold">
+            <span>★ Michelin Guide Bib Gourmand</span>
+            <span class="text-gold">✦</span>
+            <span>3x L.A. TACO Madness Champion</span>
+            <span class="text-gold">✦</span>
+            <span>LA Times 101 Best Restaurants</span>
+            <span class="text-gold">✦</span>
+            <span>Eater LA Essential Tacos</span>
+            <span class="text-gold">✦</span>
+            <span>★ Michelin Guide Bib Gourmand</span>
+            <span class="text-gold">✦</span>
+            <span>3x L.A. TACO Madness Champion</span>
+            <span class="text-gold">✦</span>
+            <span>LA Times 101 Best Restaurants</span>
+            <span class="text-gold">✦</span>
+            <span>Eater LA Essential Tacos</span>
+        </div>
+    </div>
+
+    <!-- Scroll Storytelling Section -->
+    <section id="story" class="py-28 max-w-7xl mx-auto px-5 sm:px-8 space-y-32">
+        <!-- Chapter 1 -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+            <div class="lg:col-span-6 relative group">
+                <div class="aspect-[4/3] rounded-[2rem] overflow-hidden border border-gold/20">
+                    <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1200&q=85" alt="Blue Corn Masa Tortillas" class="w-full h-full object-cover img-zoom">
+                </div>
+                <div class="absolute -bottom-5 -right-5 luxury-glass px-6 py-4 rounded-2xl border border-gold/30 hidden sm:block">
+                    <span class="font-serif italic text-3xl text-gold block">100%</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-cream/70">Nixtamal Blue Corn</span>
+                </div>
+            </div>
+            <div class="lg:col-span-6 space-y-6 lg:pl-8">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">Chapter I • The Roots</span>
+                <h2 class="font-serif text-4xl sm:text-6xl font-bold leading-tight text-cream">
+                    Started With One Plancha In <span class="italic text-gold">Highland Park.</span>
+                </h2>
+                <p class="text-cream/75 text-base leading-relaxed font-light">
+                    What began as Victor Villa pressing fresh blue corn tortillas in his grandmother’s front yard quickly became a neighborhood pilgrimage. Lines wrapped around Figueroa Street for a single reason: uncompromising craft in every bite.
+                </p>
+                <p class="text-cream/60 text-sm leading-relaxed">
+                    Every tortilla is pressed to order—never bagged, never reheated—giving each taco an earthy depth that holds up to bold, layered toppings.
+                </p>
+            </div>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+            <div class="lg:col-span-6 space-y-6 lg:pr-8 order-2 lg:order-1">
+                <span class="text-xs uppercase tracking-[0.25em] text-ember font-bold">Chapter II • The Signature</span>
+                <h2 class="font-serif text-4xl sm:text-6xl font-bold leading-tight text-cream">
+                    The Crispy <span class="italic text-gold">Queso Skirt</span> & Mesquite Fire.
+                </h2>
+                <p class="text-cream/75 text-base leading-relaxed font-light">
+                    We lay freshly shredded Monterey Jack directly onto the searing hot flat-top until it caramelizes into a golden, lacy crust, then press warm blue corn masa right on top.
+                </p>
+                <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/10">
+                    <div>
+                        <span class="font-serif text-2xl font-bold text-gold block">Layer 1</span>
+                        <span class="text-xs text-cream/65">Blue Corn & Crispy Cheese</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold text-gold block">Layer 2</span>
+                        <span class="text-xs text-cream/65">Refried Beans & Mesquite Meat</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold text-gold block">Layer 3</span>
+                        <span class="text-xs text-cream/65">Guac, Cotija & House Salsa</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-6 relative group order-1 lg:order-2">
+                <div class="aspect-[4/3] rounded-[2rem] overflow-hidden border border-gold/20">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1200&q=85" alt="Crispy Queso Tacos" class="w-full h-full object-cover img-zoom">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Menu & Direct Ordering -->
+    <section id="menu" class="py-24 bg-charcoal/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">Zero Delivery App Markup</span>
+                    <h2 class="font-serif text-4xl sm:text-6xl font-bold text-cream mt-2">Signature Menu</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5" id="filter-container">
+                    <button onclick="filterItems('all', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold text-obsidian transition">All Favorites</button>
+                    <button onclick="filterItems('queso', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider luxury-glass text-cream/80 hover:text-gold transition">Queso Tacos</button>
+                    <button onclick="filterItems('baja', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider luxury-glass text-cream/80 hover:text-gold transition">Figueroa #3 Baja</button>
+                    <button onclick="filterItems('drinks', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider luxury-glass text-cream/80 hover:text-gold transition">Aguas Frescas</button>
+                </div>
+            </div>
+
+            <div id="menu-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated by JS with High-Res Images -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Showcase -->
+    <section id="locations" class="py-24 max-w-7xl mx-auto px-5 sm:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">Three Los Angeles Destinations</span>
+            <h2 class="font-serif text-4xl sm:text-6xl font-bold mt-2">Find Your Nearest Plancha</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+            <div class="luxury-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&fit=crop&w=900&q=80" alt="Highland Park" class="w-full h-full object-cover img-zoom">
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 text-gold text-[10px] font-bold uppercase tracking-widest border border-gold/30">Flagship #1</span>
+                </div>
+                <div class="p-7 space-y-4">
+                    <h3 class="font-serif text-3xl font-bold">Highland Park</h3>
+                    <p class="text-sm text-cream/70">5455 N Figueroa St, Los Angeles, CA 90042</p>
+                    <p class="text-xs text-emerald-400 font-semibold">● Open Daily: 12:00 PM – 10:00 PM</p>
+                    <button onclick="setLocation('Highland Park #1 — 5455 N Figueroa St', 'Highland Park #1'); document.getElementById('menu').scrollIntoView()" class="w-full py-3.5 rounded-xl border border-gold/40 hover:bg-gold hover:text-obsidian text-gold text-xs font-bold uppercase tracking-widest transition">
+                        Order Direct Pickup
+                    </button>
+                </div>
+            </div>
+
+            <div class="luxury-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Grand Central Market" class="w-full h-full object-cover img-zoom">
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 text-ember text-[10px] font-bold uppercase tracking-widest border border-ember/30">DTLA Landmark</span>
+                </div>
+                <div class="p-7 space-y-4">
+                    <h3 class="font-serif text-3xl font-bold">Grand Central Market</h3>
+                    <p class="text-sm text-cream/70">317 S Broadway, Los Angeles, CA 90013</p>
+                    <p class="text-xs text-emerald-400 font-semibold">● Open Daily: 11:00 AM – 9:00 PM</p>
+                    <button onclick="setLocation('Grand Central Market — 317 S Broadway', 'Grand Central Mkt'); document.getElementById('menu').scrollIntoView()" class="w-full py-3.5 rounded-xl border border-gold/40 hover:bg-gold hover:text-obsidian text-gold text-xs font-bold uppercase tracking-widest transition">
+                        Order Direct Pickup
+                    </button>
+                </div>
+            </div>
+
+            <div class="luxury-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1624300629298-e9de39c13be5?auto=format&fit=crop&w=900&q=80" alt="Figueroa 3" class="w-full h-full object-cover img-zoom">
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 text-emerald-400 text-[10px] font-bold uppercase tracking-widest border border-emerald-400/30">Baja & Mesquite</span>
+                </div>
+                <div class="p-7 space-y-4">
+                    <h3 class="font-serif text-3xl font-bold">6103 N Figueroa</h3>
+                    <p class="text-sm text-cream/70">6103 N Figueroa St, Los Angeles, CA 90042</p>
+                    <p class="text-xs text-emerald-400 font-semibold">● Expanded Baja Seafood & Grill Menu</p>
+                    <button onclick="setLocation('Figueroa #3 — 6103 N Figueroa St', 'Figueroa #3'); document.getElementById('menu').scrollIntoView()" class="w-full py-3.5 rounded-xl border border-gold/40 hover:bg-gold hover:text-obsidian text-gold text-xs font-bold uppercase tracking-widest transition">
+                        Order Direct Pickup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering Banner -->
+    <section id="catering" class="py-16 max-w-6xl mx-auto px-5 sm:px-8 reveal">
+        <div class="relative rounded-[2.5rem] overflow-hidden border border-gold/30 p-8 sm:p-14">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=80" alt="Catering Grill" class="absolute inset-0 w-full h-full object-cover opacity-25">
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/70"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 max-w-xl">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">Live On-Site Taco Cart</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">Host An Unforgettable LA Taco Experience</h2>
+                    <p class="text-sm sm:text-base text-cream/75 leading-relaxed">
+                        Book Villa’s Tacos for studio productions, private celebrations, and brand events across Los Angeles.
+                    </p>
+                </div>
+                <a href="tel:+18187418011" class="shrink-0 bg-gold hover:bg-amber-400 text-obsidian font-extrabold px-8 py-4 rounded-2xl text-xs uppercase tracking-[0.18em] shadow-xl shadow-gold/20 transition">
+                    Book Now • (818) 741-8011
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 text-center space-y-2 px-4">
+        <p class="font-display text-sm tracking-[0.25em] uppercase text-gold">Villa’s Tacos Los Angeles</p>
+        <p class="text-xs text-cream/45">Direct Commission-Free Ordering Experience • Built for Villa’s Tacos</p>
+    </footer>
+
+    <!-- Customize Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeCustomizeModal()" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md"></div>
+        <div class="relative luxury-glass w-full max-w-md rounded-3xl p-7 space-y-6 border border-gold/30">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Customize Taco</span>
+                    <h3 id="modal-item-title" class="font-serif text-3xl font-bold mt-1">Carne Asada Queso Taco</h3>
+                </div>
+                <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <label class="text-xs uppercase tracking-wider text-cream/75 font-bold block">Select House Salsa:</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectSalsa('Mild Verde', this)" class="salsa-btn active p-2.5 rounded-xl border border-gold bg-gold/15 text-xs font-bold text-gold">Mild Verde</button>
+                    <button type="button" onclick="selectSalsa('Smoky Roja', this)" class="salsa-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-cream/70">Smoky Roja</button>
+                    <button type="button" onclick="selectSalsa('Habanero Fire', this)" class="salsa-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-cream/70">🔥 Habanero</button>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <label class="text-xs uppercase tracking-wider text-cream/75 font-bold block">Signature Upgrades:</label>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                    <span class="text-xs font-medium">Double Crispy Queso Skirt</span>
+                    <span class="text-xs font-bold text-gold">+$1.25 <input type="checkbox" id="addon-queso" class="ml-2 accent-amber-500"></span>
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                    <span class="text-xs font-medium">Extra Fresh Guacamole</span>
+                    <span class="text-xs font-bold text-gold">+$2.00 <input type="checkbox" id="addon-guac" class="ml-2 accent-amber-500"></span>
+                </label>
+            </div>
+
+            <button onclick="confirmCustomAdd()" class="w-full py-4 rounded-2xl bg-gold hover:bg-amber-400 text-obsidian font-extrabold text-xs uppercase tracking-[0.18em] transition">
+                Add To Pickup Bag
+            </button>
+        </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div id="loc-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeLocationModal()" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md"></div>
+        <div class="relative luxury-glass w-full max-w-md rounded-3xl p-7 space-y-4 border border-gold/30">
+            <h3 class="font-serif text-3xl font-bold">Choose Pickup Spot</h3>
+            <div class="space-y-2.5 pt-2">
+                <button onclick="setLocation('Highland Park #1 — 5455 N Figueroa St', 'Highland Park #1'); closeLocationModal()" class="w-full text-left p-4 rounded-2xl bg-white/5 hover:border-gold border border-white/10 transition">
+                    <p class="font-bold text-sm text-gold">Highland Park #1 (Original)</p>
+                    <p class="text-xs text-cream/60 mt-0.5">5455 N Figueroa St, Los Angeles</p>
+                </button>
+                <button onclick="setLocation('Grand Central Market — 317 S Broadway', 'Grand Central Mkt'); closeLocationModal()" class="w-full text-left p-4 rounded-2xl bg-white/5 hover:border-gold border border-white/10 transition">
+                    <p class="font-bold text-sm text-gold">Grand Central Market (DTLA)</p>
+                    <p class="text-xs text-cream/60 mt-0.5">317 S Broadway, Los Angeles</p>
+                </button>
+                <button onclick="setLocation('Figueroa #3 — 6103 N Figueroa St', 'Figueroa #3'); closeLocationModal()" class="w-full text-left p-4 rounded-2xl bg-white/5 hover:border-gold border border-white/10 transition">
+                    <p class="font-bold text-sm text-gold">Figueroa #3 (Baja & Mesquite)</p>
+                    <p class="text-xs text-cream/60 mt-0.5">6103 N Figueroa St, Los Angeles</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Cart -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-charcoal border-l border-gold/20 p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                    <h3 class="font-serif text-3xl font-bold">Pickup Bag</h3>
+                    <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs">✕</button>
+                </div>
+                <div class="mt-4 p-3.5 rounded-2xl bg-gold/10 border border-gold/25 text-xs">
+                    <span class="text-cream/60 block">Pickup Location:</span>
+                    <strong id="drawer-loc" class="text-gold font-bold mt-0.5 block">Highland Park #1 — 5455 N Figueroa St</strong>
+                </div>
+                <div id="bag-list" class="mt-5 space-y-3 max-h-[52vh] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 space-y-4">
+                <div class="flex justify-between text-xs text-emerald-400 font-semibold">
+                    <span>Third-Party App Fees</span>
+                    <span>$0.00 (Direct Order)</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold">
+                    <span>Total</span>
+                    <span id="bag-total" class="text-gold">$0.00</span>
+                </div>
+                <button onclick="submitOrder()" class="w-full py-4 rounded-2xl bg-gold hover:bg-amber-400 text-obsidian font-extrabold text-xs uppercase tracking-[0.18em] transition">
+                    Place Direct Pickup Order →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-gold text-obsidian font-extrabold px-6 py-3 rounded-full text-xs tracking-wider uppercase shadow-2xl">
+        Updated!
+    </div>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: "Carne Asada Queso Taco", cat: "queso", price: 5.75, badge: "Michelin Pick", img: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80", desc: "Mesquite-grilled prime steak, crispy Monterey Jack skirt, blue corn masa, refried beans, guac & cotija." },
+            { id: 2, name: "Pollo Asado Queso Taco", cat: "queso", price: 5.50, badge: "Best Seller", img: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=800&q=80", desc: "Citrus-marinated chargrilled chicken layered over griddled cheese crust, fresh avocado salsa & crema." },
+            { id: 3, name: "Papas Con Chorizo Taco", cat: "queso", price: 5.25, badge: "House Recipe", img: "https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&fit=crop&w=800&q=80", desc: "Spiced house chorizo & golden diced potatoes, caramelized cheese skirt, pickled red onions & cilantro." },
+            { id: 4, name: "Rajas Con Crema Taco", cat: "queso", price: 5.25, badge: "Vegetarian", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80", desc: "Fire-roasted poblano strips, sweet corn, melted Monterey Jack skirt, cotija cheese & Mexican crema." },
+            { id: 5, name: "Baja Crispy Shrimp Taco", cat: "baja", price: 6.50, badge: "Figueroa #3", img: "https://images.unsplash.com/photo-1624300629298-e9de39c13be5?auto=format&fit=crop&w=800&q=80", desc: "Tempura wild shrimp, shaved cabbage slaw, smoky chipotle crema & pico de gallo on warm tortilla." },
+            { id: 6, name: "Jamaica & Horchata", cat: "drinks", price: 4.25, badge: "Fresh Brewed", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80", desc: "20 oz house-steeped hibiscus flower agua fresca or cinnamon-vanilla toasted rice horchata." }
+        ];
+
+        let bag = [];
+        let activeItem = null;
+        let selectedSalsa = "Mild Verde";
+
+        function renderMenu(cat = 'all') {
+            const list = cat === 'all' ? menuItems : menuItems.filter(i => i.cat === cat);
+            document.getElementById('menu-container').innerHTML = list.map(item => `
+                <div class="luxury-glass rounded-3xl overflow-hidden flex flex-col justify-between hover:border-gold/50 transition group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-charcoal">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover img-zoom">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-black/30"></div>
+                            <span class="absolute top-3.5 left-3.5 text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-gold font-bold border border-gold/30">${item.badge}</span>
+                            <span class="absolute bottom-3.5 right-4 font-serif text-2xl font-bold text-cream bg-obsidian/75 backdrop-blur-md px-3 py-0.5 rounded-xl border border-white/10">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <div class="p-6 pb-3">
+                            <h3 class="font-serif text-2xl font-bold text-cream group-hover:text-gold transition">${item.name}</h3>
+                            <p class="text-xs text-cream/65 mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-3">
+                        <button onclick="openCustomizeModal('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-white/10 hover:border-gold text-xs font-bold uppercase tracking-widest transition">
+                            Customize & Add +
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterItems(cat, btn) {
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.remove('bg-gold', 'text-obsidian');
+                p.classList.add('luxury-glass', 'text-cream/80');
+            });
+            btn.classList.add('bg-gold', 'text-obsidian');
+            btn.classList.remove('luxury-glass', 'text-cream/80');
+            renderMenu(cat);
+        }
+
+        function openCustomizeModal(name, price) {
+            activeItem = { name, price };
+            selectedSalsa = "Mild Verde";
+            document.getElementById('modal-item-title').textContent = name;
+            document.getElementById('addon-queso').checked = false;
+            document.getElementById('addon-guac').checked = false;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeCustomizeModal() { document.getElementById('custom-modal').classList.add('hidden'); }
+
+        function selectSalsa(salsa, btn) {
+            selectedSalsa = salsa;
+            document.querySelectorAll('.salsa-btn').forEach(b => {
+                b.classList.remove('border-gold', 'bg-gold/15', 'text-gold');
+                b.classList.add('border-white/10', 'bg-white/5', 'text-cream/70');
+            });
+            btn.classList.add('border-gold', 'bg-gold/15', 'text-gold');
+            btn.classList.remove('border-white/10', 'bg-white/5', 'text-cream/70');
+        }
+
+        function confirmCustomAdd() {
+            let finalPrice = activeItem.price;
+            let notes = [selectedSalsa];
+            if (document.getElementById('addon-queso').checked) { finalPrice += 1.25; notes.push("Double Queso"); }
+            if (document.getElementById('addon-guac').checked) { finalPrice += 2.00; notes.push("Extra Guac"); }
+
+            bag.push({ name: activeItem.name, price: finalPrice, meta: notes.join(" • ") });
+            updateBag();
+            closeCustomizeModal();
+            showToast("Added to Pickup Bag");
+        }
+
+        function updateBag() {
+            document.getElementById('cart-badge').textContent = bag.length;
+            const total = bag.reduce((acc, item) => acc + item.price, 0);
+            document.getElementById('bag-total').textContent = `$${total.toFixed(2)}`;
+
+            const container = document.getElementById('bag-list');
+            if (!bag.length) {
+                container.innerHTML = `<p class="text-xs text-cream/45 text-center py-10">Your pickup bag is empty.</p>`;
+                return;
+            }
+            container.innerHTML = bag.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-center">
+                    <div>
+                        <p class="text-xs font-bold text-cream">${item.name}</p>
+                        <p class="text-[11px] text-gold mt-0.5">${item.meta}</p>
+                        <p class="text-xs font-bold text-cream/80 mt-1">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <button onclick="removeBagItem(${idx})" class="text-[11px] text-ember hover:underline font-bold">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removeBagItem(idx) { bag.splice(idx, 1); updateBag(); }
+        function toggleCart() { document.getElementById('cart-drawer').classList.toggle('hidden'); }
+        function openLocationModal() { document.getElementById('loc-modal').classList.remove('hidden'); }
+        function closeLocationModal() { document.getElementById('loc-modal').classList.add('hidden'); }
+
+        function setLocation(full, short) {
+            document.getElementById('hero-loc-name').textContent = full;
+            document.getElementById('drawer-loc').textContent = full;
+            document.getElementById('nav-loc-text').textContent = short;
+            showToast(`Pickup set to ${short}`);
+        }
+
+        function submitOrder() {
+            if (!bag.length) return showToast("Add items first!");
+            alert(`🔥 Direct Kitchen Order Sent!\n\nPickup Spot: ${document.getElementById('drawer-loc').textContent}\nTotal: ${document.getElementById('bag-total').textContent}\n\n0% Third-Party Commission Charged!`);
+            bag = [];
+            updateBag();
+            toggleCart();
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2200);
+        }
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        renderMenu();
+        updateBag();
+    </script>
+</body>
+</html>
